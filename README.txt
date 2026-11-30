@@ -33,3 +33,25 @@ Update v7 - live map status and collapsible fields
 - GPS, category/search filters, database totals and nationwide NHD download sections can each be collapsed independently.
 - Each result card keeps its name and live crossing status visible while its other fields and actions can be expanded or minimised. Live status detail panels retain their own minimise/expand control.
 - Live status is informational only and does not replace crossing lights, barriers, signals or railway instructions.
+
+Update: Database totals section removed. Nationwide access-point data update controls are now inside Settings at the bottom. Results limit includes Show all, which removes the 100-result cap for both results and map pins.
+
+
+LIVE TRAIN MAP (EXPERIMENTAL)
+-----------------------------
+The map includes an optional "Show live trains in search radius" layer.
+It requests estimated train positions from Railinfo UK:
+https://api.railinfo.uk/map/trains
+
+Train markers are filtered locally against the app's current GPS position and
+selected search radius. The layer refreshes approximately every 60 seconds.
+The service requires an internet connection and device GPS. It is an
+experimental third-party feed; positions are estimates based on reported
+railway movements, not continuous GPS. The app shows an unavailable message
+if the feed cannot be reached or its response cannot be interpreted.
+
+ROLLBACK
+--------
+The previous release is preserved separately as
+Railway-Location-Finder-Previous-Version.zip. To revert, replace the hosted
+files with the contents of that previous ZIP.

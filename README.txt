@@ -26,3 +26,10 @@ LIMITATIONS & SAFETY
 - Access-point records are reference data only, not permission or authority to access railway infrastructure. They do not replace approved safe-work packs, authorised access arrangements, current railway systems, or local safety controls.
 - Mind the Gates forecasts are estimates. Never use this app or a forecast to decide whether it is safe to cross. Always obey crossing lights, signals, barriers and railway instructions.
 - Location is processed locally. The GPS position is not sent to the NHD data mirror or Mind the Gates.
+
+
+Update v7 - live map status and collapsible fields
+- Level crossing map markers now carry a green dot for live OPEN, red dot for live CLOSED, and grey dot when status is unknown. The map popup also displays the current Mind the Gates status. Map markers refresh as live status data is retrieved.
+- GPS, category/search filters, database totals and nationwide NHD download sections can each be collapsed independently.
+- Each result card keeps its name and live crossing status visible while its other fields and actions can be expanded or minimised. Live status detail panels retain their own minimise/expand control.
+- Live status is informational only and does not replace crossing lights, barriers, signals or railway instructions.

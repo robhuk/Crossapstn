@@ -55,3 +55,16 @@ ROLLBACK
 The previous release is preserved separately as
 Railway-Location-Finder-Previous-Version.zip. To revert, replace the hosted
 files with the contents of that previous ZIP.
+
+
+LIVE TRAIN MAP FIX (EXPERIMENTAL)
+--------------------------------
+The train layer now supports GeoJSON FeatureCollection responses as well as
+plain JSON arrays. GeoJSON coordinates are read in the required [longitude,
+latitude] order and feature properties are used for headcodes and train details.
+The app filters positions against the device GPS position and selected search
+radius. If the provider returns no usable coordinate features, the status
+message explains that rather than silently showing zero trains.
+
+The full-screen map close (X) control is forced above the map tiles and
+remains visible in full-screen mode. Escape also closes the full-screen map.

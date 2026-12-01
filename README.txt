@@ -99,3 +99,16 @@ Update – all enabled railway data displayed on map:
 - The map no longer depends solely on the visible results-list array to decide which non-train locations to draw.
 - Existing search terms, category switches, radius filtering and the 100-nearest-result safety limit are retained.
 - Added a note beneath the map explaining which data categories are displayed.
+
+
+Update v25 – automatic train refresh and complete location popups
+- Train feed refreshes every 60 seconds while the app is visible, and refreshes when the app returns to the foreground or internet connectivity is restored.
+- Train refreshes preserve the map view and reopen the popup the user was reading when possible.
+- Map popups now show all populated fields supplied by each crossing, railway access point, station, and train movement record, including coordinates. Missing fields are omitted; nested values are displayed as JSON.
+- Train positions remain movement-report-derived, not GPS, and are for reference only.
+
+
+Latest update (v26):
+- Train positions refresh automatically every 60 seconds while the app is visible, and when it returns to the foreground or reconnects to the internet.
+- Added a Refresh button at the top-left of the full-screen map. It refreshes the displayed location results and requests updated train positions.
+- Map popups show all available fields for crossings, stations and train movement reports. NHD access-point popups now also retain and display every non-empty field from the source regional CSV record, not only the fields used to plot the point.

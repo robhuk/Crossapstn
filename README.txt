@@ -68,3 +68,9 @@ Update v17 (1 December 2026):
 
 
 Update v18 (1 December 2026): Train delay colour thresholds revised: green = on time (0–5 minutes late); yellow = slightly late (more than 5 minutes and up to 20 minutes late); red = very late (more than 20 minutes late). Grey remains for missing delay data. Map legend, headcode labels and train detail wording use the same thresholds.
+
+
+Update v20 – Flexible train headcode boards (1 December 2026)
+- Train headcode boards now size to the headcode text instead of using a fixed-width box, preventing longer values from being clipped.
+- Grouped/overlapping train boards now allow flexible-width headcode badges and wrap within a wider marker where necessary.
+- Service-worker cache version incremented so installed copies can fetch the updated files.

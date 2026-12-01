@@ -121,3 +121,6 @@ UPDATE v27 — station popup and display improvements
 - Train popups show a delay reason when the movement feed supplies one; otherwise they explicitly state that the feed did not supply a reason.
 
 Map popup display: location and train sections are collapsed by default and show a compact summary with category, count and example names/headcodes. Tap a section summary to expand full details; tap again to collapse.
+
+
+UI refresh (v28): refined compact spacing, clearer card hierarchy, improved touch targets and focus states, and a collapsible map legend to reduce clutter. Existing map, data, popups, train refresh and station departure features are retained.

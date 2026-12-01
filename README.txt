@@ -59,3 +59,12 @@ Update v15 (1 December 2026): Search radius now extends to 50 miles (with unit c
 
 
 Update v16 (1 December 2026): Added a Show on map toggle to the Trains in this area panel. Turning it off hides train headcode markers without stopping train-data refresh; turning it back on restores the markers. Train counts continue to report trains detected in the selected radius.
+
+Update v17 (1 December 2026):
+- When several train headcodes share a clustered map location, the map popup now includes a dedicated expandable list of those trains, with each headcode, reported delay category, delay minutes where available, last reported location and report time.
+- Train headcode boards are colour-coded from the reported delay: green for on time (1 minute late or earlier), yellow for slightly late (2–5 minutes), and red for very late (more than 5 minutes). Grey is used when no delay value is supplied, so missing data is not presented as on time.
+- The same delay colours are used for train headcodes in grouped map markers and the train detail popup. A map legend explains the colours.
+- Delay values are read from the available delay, delay_minutes or lateness_minutes field. The display is dependent on the live feed providing a usable delay value.
+
+
+Update v18 (1 December 2026): Train delay colour thresholds revised: green = on time (0–5 minutes late); yellow = slightly late (more than 5 minutes and up to 20 minutes late); red = very late (more than 20 minutes late). Grey remains for missing delay data. Map legend, headcode labels and train detail wording use the same thresholds.

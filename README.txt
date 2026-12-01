@@ -112,3 +112,17 @@ Latest update (v26):
 - Train positions refresh automatically every 60 seconds while the app is visible, and when it returns to the foreground or reconnects to the internet.
 - Added a Refresh button at the top-left of the full-screen map. It refreshes the displayed location results and requests updated train positions.
 - Map popups show all available fields for crossings, stations and train movement reports. NHD access-point popups now also retain and display every non-empty field from the source regional CSV record, not only the fields used to plot the point.
+
+
+UPDATE v27 — station popup and display improvements
+- Train information is collapsed by default in station popups when more than one train record is associated with the station; tap to expand.
+- Station popups include nearby NHD railway access points within 1 km, where access-point data is enabled and available.
+- Popup dates use DD/MM/YY and times use 24-hour HH:mm.
+- Train popups show a delay reason when the movement feed supplies one; otherwise they explicitly state that the feed did not supply a reason.
+
+
+Update v28 – station departures and full-screen refresh position (1 December 2026)
+- Moved the full-screen map Refresh button below the Leaflet zoom controls at the top-left.
+- Tapping a station marker now loads the next five departures for its CRS code, including scheduled/expected time, destination, platform and service status where supplied by the feed.
+- Station departure boards use the public railinfo.uk JSON endpoint, which states that its data is derived from Network Rail and National Rail/Darwin feeds. It requires an internet connection and may be unavailable or change; it is an independent third-party service, not an official National Rail app feed.
+- Departure boards are cached in memory for 45 seconds to avoid repeated requests while opening the same station popup.

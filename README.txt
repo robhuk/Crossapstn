@@ -136,3 +136,6 @@ UPDATE v33 — GPS and map layers
 
 
 Latest train-area display update: the area train list shows up to the 10 nearest reported train positions, ordered by distance from the current GPS position. Each train row opens a custom status dialog with available headcode, operator, status, delay, delay reason, origin, destination, reported location, last report, event and distance fields. Operator badges use distinct background colours where the feed identifies a recognised operator; unavailable or unrecognised operator values are labelled neutrally.
+
+
+Update v38 (1 December 2026): The 'Trains in this area' train-position feed refreshes automatically every 60 seconds while the app is visible and online. Returning to the foreground also triggers a train-feed refresh. Automatic GPS and general map refresh remain disabled; use Locate me and Refresh map for those actions.

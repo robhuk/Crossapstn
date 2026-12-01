@@ -92,3 +92,10 @@ Update – Unified map pin popups:
 - Train headcodes retain their delay colours and show delay, reported location and report time where available.
 - Crossing entries retain crossing type explanations and status where available; access points and stations retain their available identifiers and distance.
 - Popups remain vertically scrollable on touchscreens when there is more information than fits in the available screen space.
+
+
+Update – all enabled railway data displayed on map:
+- Map markers are now assembled directly from all enabled data categories: level crossings, railway access points and stations, plus trains when the train-map toggle is enabled.
+- The map no longer depends solely on the visible results-list array to decide which non-train locations to draw.
+- Existing search terms, category switches, radius filtering and the 100-nearest-result safety limit are retained.
+- Added a note beneath the map explaining which data categories are displayed.

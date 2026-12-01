@@ -124,3 +124,6 @@ Map popup display: location and train sections are collapsed by default and show
 
 
 UI refresh (v28): refined compact spacing, clearer card hierarchy, improved touch targets and focus states, and a collapsible map legend to reduce clutter. Existing map, data, popups, train refresh and station departure features are retained.
+
+
+UI update v31: larger map preview; train visibility toggle moved into Categories and search filters; nearest results default to 10; nearest railway locations list collapsed by default.

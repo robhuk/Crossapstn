@@ -127,3 +127,9 @@ UI refresh (v28): refined compact spacing, clearer card hierarchy, improved touc
 
 
 UI update v31: larger map preview; train visibility toggle moved into Categories and search filters; nearest results default to 10; nearest railway locations list collapsed by default.
+
+
+UPDATE v33 — GPS and map layers
+- Device GPS is refreshed every 60 seconds while the app is visible and online, and when returning to the foreground.
+- Full-screen map layer selector includes Street map, Satellite imagery and Topographic map, plus optional OpenRailwayMap infrastructure and speed overlays.
+- Map markers and train overlays remain on top when changing base map.

@@ -120,9 +120,4 @@ UPDATE v27 — station popup and display improvements
 - Popup dates use DD/MM/YY and times use 24-hour HH:mm.
 - Train popups show a delay reason when the movement feed supplies one; otherwise they explicitly state that the feed did not supply a reason.
 
-
-Update v28 – station departures and full-screen refresh position (1 December 2026)
-- Moved the full-screen map Refresh button below the Leaflet zoom controls at the top-left.
-- Tapping a station marker now loads the next five departures for its CRS code, including scheduled/expected time, destination, platform and service status where supplied by the feed.
-- Station departure boards use the public railinfo.uk JSON endpoint, which states that its data is derived from Network Rail and National Rail/Darwin feeds. It requires an internet connection and may be unavailable or change; it is an independent third-party service, not an official National Rail app feed.
-- Departure boards are cached in memory for 45 seconds to avoid repeated requests while opening the same station popup.
+Map popup display: location and train sections are collapsed by default and show a compact summary with category, count and example names/headcodes. Tap a section summary to expand full details; tap again to collapse.

@@ -139,3 +139,7 @@ Latest train-area display update: the area train list shows up to the 10 nearest
 
 
 Update v38 (1 December 2026): The 'Trains in this area' train-position feed refreshes automatically every 60 seconds while the app is visible and online. Returning to the foreground also triggers a train-feed refresh. Automatic GPS and general map refresh remain disabled; use Locate me and Refresh map for those actions.
+
+
+LIVE STATION DEPARTURES (TRAINI)
+A collapsible Live station departures panel uses the nearest station from the local GPS fix by default. Users can select another station by name or three-letter CRS code. It requests up to 10 departures from https://api.traini.ac/v1/departures/{CRS}. Each service expands to show operator, headcode, origin, destination, scheduled and estimated departure, delay, platform, delay reason, service class, coach count, formation information and calling points where supplied. Requires internet access.

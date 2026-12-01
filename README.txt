@@ -36,35 +36,12 @@ Update v7 - live map status and collapsible fields
 
 Update: Database totals section removed. Nationwide access-point data update controls are now inside Settings at the bottom. Results limit includes Show all, which removes the 100-result cap for both results and map pins.
 
-
-LIVE TRAIN MAP (EXPERIMENTAL)
------------------------------
-The map includes an optional "Show live trains in search radius" layer.
-It requests estimated train positions from Railinfo UK:
-https://api.railinfo.uk/map/trains
-
-Train markers are filtered locally against the app's current GPS position and
-selected search radius. The layer refreshes approximately every 60 seconds.
-The service requires an internet connection and device GPS. It is an
-experimental third-party feed; positions are estimates based on reported
-railway movements, not continuous GPS. The app shows an unavailable message
-if the feed cannot be reached or its response cannot be interpreted.
-
-ROLLBACK
---------
-The previous release is preserved separately as
-Railway-Location-Finder-Previous-Version.zip. To revert, replace the hosted
-files with the contents of that previous ZIP.
-
-
-LIVE TRAIN MAP FIX (EXPERIMENTAL)
---------------------------------
-The train layer now supports GeoJSON FeatureCollection responses as well as
-plain JSON arrays. GeoJSON coordinates are read in the required [longitude,
-latitude] order and feature properties are used for headcodes and train details.
-The app filters positions against the device GPS position and selected search
-radius. If the provider returns no usable coordinate features, the status
-message explains that rather than silently showing zero trains.
-
-The full-screen map close (X) control is forced above the map tiles and
-remains visible in full-screen mode. Escape also closes the full-screen map.
+Update v13 - personal live train lookup
+- Added Find a Train search by four-character headcode using the Trainiac public REST API (no API key and no Cloudflare Worker).
+- Matching train runs can be selected and added to the existing Leaflet map. Multiple runs with a reused headcode are listed so the correct origin/destination can be selected.
+- Train map markers use a small black rectangular headcode display with green dot-matrix-style lettering and a green indicator dot.
+- Tapping a train marker shows operator, origin, destination, progress, last reported station/time, delay at the last report, platform where available and off-route indication.
+- Tracked train lookups refresh every 60 seconds while the app is open. Tracked trains can be removed individually.
+- Train markers use the existing GPS search radius. If the last reported location is not a station with known coordinates in the local station dataset, the app explains why it cannot place a marker rather than inventing a location.
+- Train lookup requires an internet connection. Positions are railway movement reports, not GPS, and are not operational or safety-critical information.
+- Trainiac API terms allow free personal, non-commercial projects. Do not use this integration in a business tool, commercial service or public shared app. The API is independent and may be unavailable or change.

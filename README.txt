@@ -45,3 +45,17 @@ Update v13 - personal live train lookup
 - Train markers use the existing GPS search radius. If the last reported location is not a station with known coordinates in the local station dataset, the app explains why it cannot place a marker rather than inventing a location.
 - Train lookup requires an internet connection. Positions are railway movement reports, not GPS, and are not operational or safety-critical information.
 - Trainiac API terms allow free personal, non-commercial projects. Do not use this integration in a business tool, commercial service or public shared app. The API is independent and may be unavailable or change.
+
+
+TRAIN MAP UPDATE (v14)
+- The Find a Train section now displays trains reported within the current GPS search radius directly on the map.
+- Train positions refresh automatically every 60 seconds, with a manual Refresh button.
+- Train markers are deduplicated by train ID and rendered as compact black/green headcode boards.
+- No headcode search or manual add-to-map workflow is required.
+- Live train positions require an internet connection; the positions are railway movement reports, not GPS and may be delayed.
+
+
+Update v15 (1 December 2026): Search radius now extends to 50 miles (with unit conversion in Settings). Nearest-location results are capped at 100 records to reduce browser memory/rendering load. A map guidance note and compact Refresh map button sit below the map. The full-screen map close control is now positioned at the bottom-right.
+
+
+Update v16 (1 December 2026): Added a Show on map toggle to the Trains in this area panel. Turning it off hides train headcode markers without stopping train-data refresh; turning it back on restores the markers. Train counts continue to report trains detected in the selected radius.

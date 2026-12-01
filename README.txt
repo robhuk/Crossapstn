@@ -133,3 +133,6 @@ UPDATE v33 — GPS and map layers
 - Device GPS is refreshed every 60 seconds while the app is visible and online, and when returning to the foreground.
 - Full-screen map layer selector includes Street map, Satellite imagery and Topographic map, plus optional OpenRailwayMap infrastructure and speed overlays.
 - Map markers and train overlays remain on top when changing base map.
+
+
+Latest train-area display update: the area train list shows up to the 10 nearest reported train positions, ordered by distance from the current GPS position. Each train row opens a custom status dialog with available headcode, operator, status, delay, delay reason, origin, destination, reported location, last report, event and distance fields. Operator badges use distinct background colours where the feed identifies a recognised operator; unavailable or unrecognised operator values are labelled neutrally.

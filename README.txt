@@ -74,3 +74,13 @@ Update v20 – Flexible train headcode boards (1 December 2026)
 - Train headcode boards now size to the headcode text instead of using a fixed-width box, preventing longer values from being clipped.
 - Grouped/overlapping train boards now allow flexible-width headcode badges and wrap within a wider marker where necessary.
 - Service-worker cache version incremented so installed copies can fetch the updated files.
+
+
+Update v22 – Automatic GPS on launch (1 December 2026)
+- The app now requests the device current GPS location immediately during startup. When permission is granted, the map and nearest-location results centre on the fresh location and nearby train results refresh. If permission is denied or unavailable, the manual Locate me control remains available.
+- Service-worker cache version incremented to ensure installed copies receive the change.
+
+
+Update v24 (1 December 2026):
+- Map pin popups now support vertical touch scrolling on mobile, including long crossing details and grouped result/train lists. Popup content has a bounded height, momentum scrolling and contained scroll gestures so the map does not pan instead of the popup.
+- Service worker cache version incremented to v24 to force installed copies to receive the update.

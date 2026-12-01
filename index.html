@@ -30,6 +30,26 @@
 .overlap-results{margin:5px 0}.overlap-results summary{cursor:pointer;list-style:none;font-weight:800;line-height:1.35;padding:9px 10px;border:1px solid #dce3e8;border-radius:8px;background:#f5f8fa;color:#243746;display:flex;align-items:center;justify-content:space-between;gap:8px}.overlap-results summary::-webkit-details-marker{display:none}.overlap-results summary:after{content:"▾";font-size:14px;color:#31566f}.overlap-results[open] summary:after{content:"▴"}.overlap-results ul{margin:0;padding:3px 10px 5px 27px;border:1px solid #e3e7ea;border-top:0;border-radius:0 0 8px 8px;background:#fff}.overlap-results li{padding:7px 0;border-top:1px solid #e3e7ea;line-height:1.4}.overlap-results li:first-child{border-top:0}.overlap-results li small{color:#596873;font-size:11px}.train-headcode-list summary{background:#101713;color:#39ff78;border-color:#273e31}.train-headcode-list summary:after{color:#39ff78}.train-headcode-list ul{max-height:190px;overflow-y:auto}.train-headcode-list li b{font-family:ui-monospace,Consolas,monospace;letter-spacing:.5px}
 /* Mobile-friendly scrolling inside map pin popups */
 .leaflet-popup-content-wrapper{max-height:min(68vh,460px);overflow:hidden;touch-action:pan-y}.leaflet-popup-content{max-height:calc(68vh - 34px);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;padding-right:3px}.leaflet-popup-content>*{max-width:100%;overflow-wrap:anywhere}.leaflet-popup-content details ul{max-height:42vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;touch-action:pan-y}.leaflet-popup{touch-action:pan-y}
+
+/* Unified map popup: trains, crossings, access points and stations */
+.map-info-popup{min-width:205px;max-width:min(310px,72vw);font:12px/1.38 system-ui,-apple-system,Segoe UI,sans-serif;color:#17232d}
+.map-info-popup .popup-title{font-size:13px;font-weight:850;color:#243746;margin:0 0 6px;padding-bottom:5px;border-bottom:1px solid #dce3e8}
+.map-info-section{margin:0 0 7px}
+.map-info-section:last-child{margin-bottom:0}
+.map-info-section h4{font-size:11px;font-weight:850;margin:0 0 3px;padding:4px 6px;border-radius:6px;background:#f0f4f6;color:#243746}
+.map-info-section ul{list-style:none;padding:0;margin:0}
+.map-info-section li{padding:5px 6px;border-bottom:1px solid #edf0f2;overflow-wrap:anywhere}
+.map-info-section li:last-child{border-bottom:0}
+.map-info-section li strong{font-size:12px}
+.map-info-section li small{display:block;color:#5e6d77;font-size:10px;margin-top:2px;line-height:1.35}
+.map-info-trains h4{background:#101713;color:#39d978}
+.map-info-trains .hc{display:inline-block;background:#101713;border-radius:4px;padding:2px 5px;font:800 11px ui-monospace,Consolas,monospace;letter-spacing:.25px}
+.map-info-trains .hc.train-on-time{color:#39ff78}
+.map-info-trains .hc.train-slightly-late{color:#ffd34e}
+.map-info-trains .hc.train-very-late{color:#ff6262}
+.map-info-trains .hc.train-delay-unknown{color:#c3ccc7}
+.map-info-section .popup-status{font-weight:750}
+
 </style></head><body>
 <header style="display:flex;align-items:center;gap:11px"><img src="icon-192.png" alt="" width="48" height="48" style="border-radius:12px;border:1px solid #ffffff66"><div><h1>Railway Location Finder</h1><p>Crossings · access points · railway stations</p></div></header>
 <main class="wrap">
@@ -124,6 +144,33 @@ function openFullMap(){const el=$('map');el.classList.add('map-fullscreen');docu
 function closeFullMap(){const el=$('map');el.classList.remove('map-fullscreen');document.body.style.overflow='';setTimeout(()=>{if(map){map.invalidateSize();drawMap(currentRenderedItems,true);}},180);}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('map').classList.contains('map-fullscreen'))closeFullMap();});
 function initMap(){if(!window.L)return;map=L.map('map',{scrollWheelZoom:false}).setView([54.5,-2.5],6);const base=L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors'}).addTo(map);const ormInfra=L.tileLayer('https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors · OpenRailwayMap'});const ormSpeed=L.tileLayer('https://tiles.openrailwaymap.org/maxspeed/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; OpenStreetMap contributors · OpenRailwayMap'});L.control.layers({'Street map':base},{'OpenRailwayMap – line names & infrastructure':ormInfra,'OpenRailwayMap – speed limits':ormSpeed},{collapsed:true,position:'topright'}).addTo(map);map.on('popupopen',e=>{const content=e.popup&&e.popup.getElement()?e.popup.getElement().querySelector('.leaflet-popup-content'):null;if(content){L.DomEvent.disableScrollPropagation(content);L.DomEvent.disableClickPropagation(content);}});map.on('zoomend',()=>{if(currentRenderedItems.length)drawMap(currentRenderedItems,true);});drawMap([]);}
+
+function unifiedLocationPopup(items){
+ const groups={
+  train:{title:'🚆 Trains and headcodes',cls:'map-info-trains',items:[]},
+  cross:{title:'🚧 Level crossings',cls:'map-info-crossings',items:[]},
+  access:{title:'📍 Railway access points',cls:'map-info-access',items:[]},
+  station:{title:'🚉 Stations',cls:'map-info-stations',items:[]}
+ };
+ for(const x of items){(groups[x.kind]||groups.station).items.push(x);}
+ const sections=[];
+ for(const [kind,g] of Object.entries(groups)){
+  if(!g.items.length)continue;
+  const rows=g.items.map(x=>{
+   if(kind==='train'){
+    const delay=x.delay===null||x.delay===undefined?'Delay not reported':`${x.delay>0?'+':''}${x.delay} min`;
+    return `<li><strong class="hc ${trainDelayClass(x.delay)}">${esc(x.headcode||'????')}</strong> <b>${esc(trainDelayLabel(x.delay))}</b><small>${esc(x.location||'Railway location')} · ${esc(delay)} · ${x.reportedAt?esc(timeHM(x.reportedAt)):'Report time unavailable'}</small></li>`;
+   }
+   const emoji=kind==='cross'?'🚧':kind==='access'?'📍':'🚉';
+   const sub=kind==='cross'?`Type: ${esc(x.type||'Not recorded')} — ${esc(crossingTypeMeaning(x.type))}`:kind==='access'?`${esc(x.elr||'ELR not recorded')}${x.mileage?` · ${esc(x.mileage)}`:''}`:`${esc(x.crs||x.code||'Station')}`;
+   const st=kind==='cross'?crossingStatus((mtgMatch(x)||{}).slug||((mtgMatch(x)||{}).id)||''):null;
+   return `<li><strong>${emoji} ${esc(x.name||'Unnamed location')}</strong><small>${sub}${st?` · <span class="popup-status">${st.dot} ${esc(st.label)}</span>`:''}${x.d===null||x.d===undefined?'':` · ${fmt(x.d)}`}</small></li>`;
+  }).join('');
+  sections.push(`<section class="map-info-section ${g.cls}"><h4>${g.title} · ${g.items.length}</h4><ul>${rows}</ul></section>`);
+ }
+ return `<div class="map-info-popup">${sections.join('')}</div>`;
+}
+
 function drawMap(items,preserveView=false){
  if(!map)return;
  const oldCenter=preserveView?map.getCenter():null,oldZoom=preserveView?map.getZoom():null;
@@ -140,12 +187,11 @@ function drawMap(items,preserveView=false){
  const displayGroups=$('map').classList.contains('map-fullscreen')?groups:groups.flatMap(g=>g.items.map(item=>({items:[item],cx:map.latLngToLayerPoint([item.lat,item.lon]).x,cy:map.latLngToLayerPoint([item.lat,item.lon]).y})));
  displayGroups.forEach(g=>{
   const list=g.items,latlng=list.length===1?[list[0].lat,list[0].lon]:map.layerPointToLatLng([g.cx,g.cy]);
-  if(list.length===1){const x=list[0];if(x.kind==='train'){const hc=String(x.headcode||'????'),boardWidth=Math.max(38,Math.min(110,Math.ceil(17+hc.length*6.1))),html=`<span class="train-map-label ${trainDelayClass(x.delay)}" aria-label="Train ${esc(hc)}: ${esc(trainDelayLabel(x.delay))}">${esc(hc)}</span>`,icon=L.divIcon({className:'',html,iconSize:[boardWidth,19],iconAnchor:[boardWidth/2,9]});markers.push(L.marker(latlng,{icon}).addTo(map).bindPopup(trainPopup(x)));}else{const emoji=x.kind==='cross'?'🚧':x.kind==='station'?'🚉':'📍',st=x.kind==='cross'?crossingStatus((mtgMatch(x)||{}).slug||((mtgMatch(x)||{}).id)||''):null,pinClass=x.kind==='cross'?'marker-cross':x.kind==='station'?'marker-station':'marker-access';const html=`<span class="map-pin-wrap ${pinClass}"><span class="mapemoji">${emoji}</span>${x.kind==='cross'?`<i class="map-status-dot ${st.state}"></i>`:''}</span>`,icon=L.divIcon({className:'',html,iconSize:[32,32],iconAnchor:[16,28]});const popup=`<b>${esc(x.name)}</b><br>${emoji} ${x.kind==='cross'?'Level crossing':x.kind==='station'?'Railway station':'Access point'}${x.kind==='cross'?`<br><b>Type: ${esc(x.type||'Not recorded')}</b><br>${esc(crossingTypeMeaning(x.type))}`:''}${st?`<br><b>${st.dot} ${st.label}</b>`:''}<br>${x.d===null?'':fmt(x.d)}`;markers.push(L.marker(latlng,{icon}).addTo(map).bindPopup(popup));}}
+  if(list.length===1){const x=list[0];if(x.kind==='train'){const hc=String(x.headcode||'????'),boardWidth=Math.max(38,Math.min(110,Math.ceil(17+hc.length*6.1))),html=`<span class="train-map-label ${trainDelayClass(x.delay)}" aria-label="Train ${esc(hc)}: ${esc(trainDelayLabel(x.delay))}">${esc(hc)}</span>`,icon=L.divIcon({className:'',html,iconSize:[boardWidth,19],iconAnchor:[boardWidth/2,9]});markers.push(L.marker(latlng,{icon}).addTo(map).bindPopup(unifiedLocationPopup([x])));}else{const emoji=x.kind==='cross'?'🚧':x.kind==='station'?'🚉':'📍',st=x.kind==='cross'?crossingStatus((mtgMatch(x)||{}).slug||((mtgMatch(x)||{}).id)||''):null,pinClass=x.kind==='cross'?'marker-cross':x.kind==='station'?'marker-station':'marker-access';const html=`<span class="map-pin-wrap ${pinClass}"><span class="mapemoji">${emoji}</span>${x.kind==='cross'?`<i class="map-status-dot ${st.state}"></i>`:''}</span>`,icon=L.divIcon({className:'',html,iconSize:[32,32],iconAnchor:[16,28]});const popup=unifiedLocationPopup([x]);markers.push(L.marker(latlng,{icon}).addTo(map).bindPopup(popup));}}
   else{
    const iconHtml=list.map(x=>{if(x.kind==='train')return `<span class="overlap-item marker-train ${trainDelayClass(x.delay)}" title="Train ${esc(x.headcode)}: ${esc(trainDelayLabel(x.delay))}">${esc(x.headcode)}</span>`;const kind=x.kind==='cross'?'marker-cross':x.kind==='station'?'marker-station':'marker-access',emoji=x.kind==='cross'?'🚧':x.kind==='station'?'🚉':'📍';return `<span class="overlap-item ${kind}" title="${esc(x.name)}">${emoji}</span>`;}).join('');
    const html=`<span class="map-overlap-pin">${iconHtml}<span class="overlap-count">${list.length}</span></span>`,badgeWidths=list.map(x=>x.kind==='train'?Math.max(34,Math.ceil(13+String(x.headcode||'????').length*5.2)):23),width=Math.min(300,Math.max(42,badgeWidths.reduce((a,b)=>a+b,0)+list.length*4+30)),rows=Math.max(1,Math.ceil((badgeWidths.reduce((a,b)=>a+b,0)+list.length*4+18)/Math.max(1,width-12))),height=Math.min(240,Math.max(38,rows*24+14)),icon=L.divIcon({className:'',html,iconSize:[width,height],iconAnchor:[width/2,height/2]});
-   const nonTrainItems=list.filter(x=>x.kind!=='train');const popupRows=nonTrainItems.map(x=>{const emoji=x.kind==='cross'?'🚧':x.kind==='station'?'🚉':'📍',kind=x.kind==='cross'?'Level crossing':x.kind==='station'?'Railway station':'Access point',st=x.kind==='cross'?crossingStatus((mtgMatch(x)||{}).slug||((mtgMatch(x)||{}).id)||''):null;return `<li><b>${emoji} ${esc(x.name)}</b> · ${kind}${x.kind==='cross'?`<br><small>Type: ${esc(x.type||'Not recorded')} — ${esc(crossingTypeMeaning(x.type))}</small>`:''}${st?`<br><small>${st.dot} ${st.label}</small>`:''}${x.d===null?'':`<br><small>${fmt(x.d)}</small>`}</li>`;}).join('');
-   const trainsHere=list.filter(x=>x.kind==='train').sort((a,b)=>a.headcode.localeCompare(b.headcode));const trainList=trainsHere.length>0?`<details class="overlap-results train-headcode-list"><summary>🚆 Show ${trainsHere.length} train headcode${trainsHere.length===1?'':'s'}</summary><ul>${trainsHere.map(x=>`<li><b>${esc(x.headcode)}</b> · ${esc(trainDelayLabel(x.delay))}${x.delay===null?'':` (${x.delay>0?'+':''}${x.delay} min)`}<br><small>${esc(x.location||'Railway location')} · ${x.reportedAt?esc(timeHM(x.reportedAt)):'Last report unavailable'}</small></li>`).join('')}</ul></details>`:'';const locationList=nonTrainItems.length?`<details class="overlap-results"><summary>${nonTrainItems.length} multiple results near this location</summary><ul>${popupRows}</ul></details>`:'';const popup=`<div style="min-width:190px">${trainList}${locationList}</div>`;
+   const popup=unifiedLocationPopup(list);
    markers.push(L.marker(latlng,{icon}).addTo(map).bindPopup(popup));
   }
  });

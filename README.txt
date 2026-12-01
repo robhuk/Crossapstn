@@ -84,3 +84,11 @@ Update v22 – Automatic GPS on launch (1 December 2026)
 Update v24 (1 December 2026):
 - Map pin popups now support vertical touch scrolling on mobile, including long crossing details and grouped result/train lists. Popup content has a bounded height, momentum scrolling and contained scroll gestures so the map does not pan instead of the popup.
 - Service worker cache version incremented to v24 to force installed copies to receive the update.
+
+
+Update – Unified map pin popups:
+- Reworked map pin popups into one compact, easy-to-read screen with separate sections for train headcodes, level crossings, railway access points and stations.
+- When several categories share a map location, all matching information appears together in the same popup rather than separate dropdowns.
+- Train headcodes retain their delay colours and show delay, reported location and report time where available.
+- Crossing entries retain crossing type explanations and status where available; access points and stations retain their available identifiers and distance.
+- Popups remain vertically scrollable on touchscreens when there is more information than fits in the available screen space.
